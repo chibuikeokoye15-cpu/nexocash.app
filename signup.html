@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NexoCash — Create account</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="auth-card" role="main">
+    <div class="brand">
+      <div class="logo">NC</div>
+      <div>
+        <h1>NexoCash</h1>
+        <p>Create account — get a welcome bonus</p>
+      </div>
+    </div>
+
+    <div id="msg" class="msg" aria-live="polite"></div>
+
+    <div class="form-row">
+      <input id="username" class="input" type="text" autocomplete="username" placeholder="Enter username" />
+      <div class="floating">Username</div>
+    </div>
+
+    <div class="form-row">
+      <input id="email" class="input" type="email" autocomplete="email" placeholder="you@example.com" />
+      <div class="floating">Email</div>
+    </div>
+
+    <div class="form-row">
+      <input id="password" class="input" type="password" autocomplete="new-password" placeholder="Create a password (min 8)" />
+      <div class="floating">Password</div>
+      <div class="eye" id="toggleSignup">👁</div>
+    </div>
+
+    <button id="signupBtn" class="btn">Create account — +100 coins</button>
+
+    <div class="meta">
+      <span>Secure. Fast. Simple.</span>
+      <a href="login.html">Sign in</a>
+    </div>
+
+    <div class="small">By creating an account you accept our Terms & Privacy.</div>
+  </div>
+
+<script type="module">
+import { auth, db } from './firebase-init.js';
+import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const msgEl = document.getElementById('msg');
+const usernameEl = document.getElementById('username');
+const emailEl = document.getElementById('email');
+const passwordEl = document.getElementById('password');
+const signupBtn = document.getElementById('signupBtn');
+const toggleSignup = document.getElementById('toggleSignup');
+
+function showError(text){ msgEl.className='msg error'; msgEl.innerText = text; }
+function showOk(text){ msgEl.className='msg ok'; msgEl.innerText = text; }
+
+toggleSignup.addEventListener('click', ()=>{
+  if(passwordEl.type === 'password'){ passwordEl.type = 'text'; toggleSignup.textContent = '🙈'; }
+  else { passwordEl.type = 'password'; toggleSignup.textContent = '👁'; }
+});
+
+signupBtn.addEventListener('click', async () => {
+  msgEl.innerText = '';
+  const username = usernameEl.value.trim();
+  const email = emailEl.value.trim();
+  const password = passwordEl.value;
+
+  if(!username) return showError('Enter a username');
+  if(!email) return showError('Enter an email');
+  if(!password || password.length < 8) return showError('Password must be at least 8 characters');
+
+  signupBtn.disabled = true;
+  signupBtn.textContent = 'Creating account…';
+
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    // Create Firestore user doc and give 100 coins ONCE
+    await setDoc(doc(db, 'users', cred.user.uid), {
+      username,
+      email,
+      coins: 100,             // welcome bonus
+      tasksCompleted: 0,
+      referralsCount: 0,
+      referralCode: 'NCX-' + Math.floor(100000 + Math.random()*900000),
+      role: 'user',
+      createdAt: serverTimestamp()
+    });
+
+    showOk('Account created — +100 coins awarded!');
+    // short delay so user reads message
+    setTimeout(()=> location.href = 'um.html', 900);
+  } catch (e) {
+    // firebase errors include codes like auth/email-already-in-use
+    showError(e.message || 'Signup failed');
+  } finally {
+    signupBtn.disabled = false;
+    signupBtn.textContent = 'Create account — +100 coins';
+  }
+});
+</script>
+</body>
+</html>
+

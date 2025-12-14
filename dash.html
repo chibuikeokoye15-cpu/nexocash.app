@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NEXOCASH — Dash</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-left"><div class="carrier">NEXOCASH — Dash</div></div>
+    <div class="top-right"><button class="btn" onclick="location.href='home.html'">Home</button></div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h3>Quick Stats</h3>
+      <div class="small">Users: <span id="statUsers">0</span></div>
+      <div class="small">Pending Withdrawals: <span id="statWithdraw">0</span></div>
+      <div style="margin-top:10px"><button class="btn primary" onclick="location.href='admin.html'">Open Admin</button></div>
+    </section>
+
+    <section class="card">
+      <h3>Recent Activity</h3>
+      <div id="recent"></div>
+    </section>
+  </main>
+
+<script type="module">
+import { auth, db } from './firebase-init.js';
+import { getDocs, collection } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+async function loadStats(){
+  const uSnap = await getDocs(collection(db,'users'));
+  document.getElementById('statUsers').innerText = uSnap.size;
+  const wSnap = await getDocs(collection(db,'withdrawals'));
+  document.getElementById('statWithdraw').innerText = wSnap.size;
+  const rec = document.getElementById('recent');
+  rec.innerHTML = '';
+  uSnap.docs.slice(0,6).forEach(d=>{
+    const div = document.createElement('div'); div.className='small'; div.innerText = d.id + ' — ' + (d.data().email||'');
+    rec.appendChild(div);
+  });
+}
+loadStats();
+</script>
+</body>
+</html>

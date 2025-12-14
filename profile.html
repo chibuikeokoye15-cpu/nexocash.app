@@ -1,0 +1,282 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile — NEXOCASH</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #03041a, #071033);
+    color: #fff;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: sticky;
+    top: 0;
+  }
+  .topbar .logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.08);
+    padding: 18px;
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 18px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    font-weight: 600;
+  }
+  .small { font-size: 14px; opacity: 0.85; }
+
+  .btn {
+    padding: 10px 14px;
+    background: #2f6bff;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    display: inline-block;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+
+  .btn.red {
+    background: #ff3b53;
+  }
+
+  .input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    margin-top: 8px;
+    border: none;
+  }
+
+  #profileHeader {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .avatar {
+    width: 70px;
+    height: 70px;
+    background: #2f6bff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  #statsGrid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .statBox {
+    background: rgba(255,255,255,0.13);
+    padding: 14px;
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  .statBox span {
+    font-size: 18px;
+    font-weight: 700;
+    display: block;
+    margin-top: 4px;
+  }
+      .footer-note {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.footer-note small {
+    opacity: 0.9;
+    letter-spacing: 0.3px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+     <div style="display: flex;gap: 12px; align-items: center;" class="top-left">
+      <div><img style="width:30px;height:30px;" src="nexocash-logo-without-background.png" alt=""></div>
+      <div style="display:flex;flex-direction:column">
+        <div class="carrier">NexoCash</div>
+        <div style="color:var(--muted);font-size:13px" class="connection">🟢 Online</div>
+      </div>
+    </div>
+  <div class="logo">Profile</div>
+  <a href="um.html" class="btn">Home</a>
+</header>
+
+<main class="container">
+
+  <!-- PROFILE CARD -->
+  <section class="card" id="profileCard">
+
+    <div id="profileHeader">
+      <div class="avatar" id="avatar">N</div>
+
+      <div>
+        <h3 id="uname">Guest</h3>
+        <div id="uemail" class="small">Not signed in</div>
+      </div>
+    </div>
+
+    <a href="login.html"><button id="authBtn" class="btn" style="margin-top:15px">Sign In</button></a>
+
+  </section>
+
+  <!-- REFERRAL CARD -->
+  <section class="card">
+    <h3>Referral Program</h3>
+
+    <div class="small">Your Code: <b id="refCode">—</b></div>
+    <div class="small">Referred: <b id="refCount">0</b> / 23</div>
+
+    <input id="shareLink" class="input" readonly>
+    <button class="btn" id="copyBtn">Copy Referral Link</button>
+  </section>
+
+  <!-- STATS CARD -->
+  <section class="card">
+    <h3>Your Stats</h3>
+
+    <div id="statsGrid">
+      <div class="statBox">
+        Coins
+        <span id="coins">0</span>
+      </div>
+
+      <div class="statBox">
+        Tasks
+        <span id="tasks">0</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+  <footer class="footer-note"><small>© 2025 NexoCash — Profile</small></footer>
+
+<script type="module">
+import { auth, db } from './firebase-init.js';
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const uname = document.getElementById('uname');
+const uemail = document.getElementById('uemail');
+const refCode = document.getElementById('refCode');
+const refCount = document.getElementById('refCount');
+const shareLink = document.getElementById('shareLink');
+const coinsEl = document.getElementById('coins');
+const tasksEl = document.getElementById('tasks');
+const authBtn = document.getElementById('authBtn');
+const avatar = document.getElementById('avatar');
+
+onAuthStateChanged(auth, async (u) => {
+  if (!u) {
+    // Not logged in
+    authBtn.innerText = "Sign In";
+    authBtn.href = "login.html";
+    return;
+  }
+
+  const snap = await getDoc(doc(db, "users", u.uid));
+  const data = snap.exists() ? snap.data() : {};
+
+  uname.innerText = data.username || "User";
+  uemail.innerText = u.email;
+
+  avatar.innerText = (data.username || "U").slice(0,1).toUpperCase();
+
+  refCode.innerText = data.referralCode || "—";
+  refCount.innerText = data.referralsCount || 0;
+
+  shareLink.value = `${location.origin}/index.html?ref=${data.referralCode}`;
+
+  coinsEl.innerText = data.coins || 0;
+  tasksEl.innerText = data.tasksCompleted || 0;
+
+  // REMOVE sign-in button
+  authBtn.style.display = "none";
+
+  // ADD Logout button
+  const logoutBtn = document.createElement("button");
+  logoutBtn.className = "btn red";
+  logoutBtn.innerText = "Logout";
+  logoutBtn.style.marginTop = "15px";
+  logoutBtn.onclick = async () => {
+    const module = await import("./helpers.js");
+    await module.logoutUser();
+    location.href = "um.html";
+  };
+
+  document.getElementById("profileCard").appendChild(logoutBtn);
+});
+
+// COPY button
+document.getElementById("copyBtn").onclick = () => {
+  shareLink.select();
+  navigator.clipboard.writeText(shareLink.value);
+  alert("Referral link copied!");
+};
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

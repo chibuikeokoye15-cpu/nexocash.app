@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NexoCash — Sign in</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="auth-card" role="main">
+    <div class="brand">
+      <div class="logo">NC</div>
+      <div>
+        <h1>NexoCash</h1>
+        <p>Sign in to your account</p>
+      </div>
+    </div>
+
+    <div id="msg" class="msg" aria-live="polite"></div>
+
+    <div class="form-row">
+      <input id="email" class="input" type="email" autocomplete="username" placeholder="you@example.com" />
+      <div class="floating">Email</div>
+    </div>
+
+    <div class="form-row">
+      <input id="password" class="input" type="password" autocomplete="current-password" placeholder="Your password" />
+      <div class="floating">Password</div>
+      <div class="eye" id="toggleLogin">👁</div>
+    </div>
+
+    <button id="loginBtn" class="btn">Sign in</button>
+
+    <div class="meta">
+      <a href="signup.html">Create account</a>
+      <span><a href="#" id="forgotPassBtn">Forgot?</a></span>
+    </div>
+
+
+
+    <div class="small">Secure sign-in powered by NexoCash</div>
+  </div>
+  <!-- Reset Password Popup -->
+<div id="resetPopup" class="popup">
+  <div class="popup-content">
+    <h2>Reset Password</h2>
+    <p>Enter your email to receive a password reset link.</p>
+
+    <input type="email" id="resetEmail" placeholder="Enter your email">
+
+    <button id="sendResetBtn" class="pro-btn">Send Reset Link</button>
+    <button id="closePopup" class="close-btn">Cancel</button>
+
+    <p id="resetMessage"></p>
+  </div>
+</div>
+
+<style>
+  .popup {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  .popup-content {
+    background: #0f1724;
+    padding: 25px;
+    width: 90%;
+    max-width: 360px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+  }
+  .popup input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-top: 15px;
+    background: transparent;
+    color: white;
+  }
+  .pro-btn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg,#7b61ff,#b86bff);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .close-btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+
+
+
+
+<script type="module">
+import { auth } from './firebase-init.js';
+import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const msgEl = document.getElementById('msg');
+const emailEl = document.getElementById('email');
+const passwordEl = document.getElementById('password');
+const loginBtn = document.getElementById('loginBtn');
+const toggleLogin = document.getElementById('toggleLogin');
+
+function showError(text){ msgEl.className='msg error'; msgEl.innerText = text; }
+function clearMsg(){ msgEl.innerText=''; msgEl.className='msg'; }
+
+toggleLogin.addEventListener('click', ()=>{
+  if(passwordEl.type === 'password'){ passwordEl.type = 'text'; toggleLogin.textContent = '🙈'; }
+  else { passwordEl.type = 'password'; toggleLogin.textContent = '👁'; }
+});
+
+loginBtn.addEventListener('click', async () => {
+  clearMsg();
+  const email = emailEl.value.trim();
+  const password = passwordEl.value;
+
+  if(!email) return showError('Enter your email');
+  if(!password) return showError('Enter your password');
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = 'Signing in…';
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    // success — redirect to dashboard/home
+    location.href = 'um.html';
+  } catch (e) {
+    showError(e.message || 'Sign-in failed');
+  } finally {
+    loginBtn.disabled = false;
+    loginBtn.textContent = 'Sign in';
+  }
+});
+
+// -----------------------------------------
+// PASSWORD RESET SYSTEM (Firebase v12)
+// -----------------------------------------
+import { sendPasswordResetEmail } 
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const forgotPassBtn = document.getElementById("forgotPassBtn");
+const resetPopup = document.getElementById("resetPopup");
+const closePopup = document.getElementById("closePopup");
+const sendResetBtn = document.getElementById("sendResetBtn");
+const resetEmail = document.getElementById("resetEmail");
+const resetMessage = document.getElementById("resetMessage");
+
+// Open the reset popup
+forgotPassBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    resetPopup.style.display = "flex";
+});
+
+// Close the reset popup
+closePopup.addEventListener("click", () => {
+    resetPopup.style.display = "none";
+    resetMessage.innerText = "";
+    resetEmail.value = "";
+});
+
+// Send the password reset email
+sendResetBtn.addEventListener("click", () => {
+    const email = resetEmail.value.trim();
+
+    if (email === "") {
+        resetMessage.style.color = "red";
+        resetMessage.innerText = "Please enter your email.";
+        return;
+    }
+
+    sendPasswordResetEmail(auth, email)
+        .then(() => {
+            resetMessage.style.color = "lightgreen";
+            resetMessage.innerText = "Reset link sent! Check your inbox.";
+        })
+        .catch((error) => {
+            resetMessage.style.color = "red";
+
+            if (error.code === "auth/user-not-found") {
+                resetMessage.innerText = "No account found with this email.";
+            } else if (error.code === "auth/invalid-email") {
+                resetMessage.innerText = "Enter a valid email address.";
+            } else {
+                resetMessage.innerText = error.message;
+            }
+        });
+});
+
+</script>
+</body>
+</html>
+
+
+

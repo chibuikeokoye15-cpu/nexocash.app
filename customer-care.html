@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>NexoCash — Contact Support</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {margin:0; padding:0; box-sizing:border-box;}
+        body {
+            font-family:'Inter',sans-serif;
+            background:#03041a;
+            color:white;
+            padding-bottom:70px;
+        }
+
+        header {
+            padding:18px 20px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:#071033;
+            border-bottom:1px solid rgba(255,255,255,0.08);
+        }
+
+        .title {
+            font-size:20px;
+            font-weight:700;
+        }
+
+        .home-btn {
+            padding:10px 20px;
+            background:linear-gradient(135deg,#2563eb,#06b6d4);
+            color:white;
+            border-radius:12px;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .container { padding:22px; }
+
+        .card {
+            background:rgba(255,255,255,0.07);
+            border-radius:18px;
+            padding:22px;
+            margin-bottom:25px;
+            border:1px solid rgba(255,255,255,0.12);
+            backdrop-filter:blur(10px);
+        }
+
+        h2 { font-size:22px; margin-bottom:10px; font-weight:700; }
+        p { font-size:15px; opacity:.85; line-height:1.7; }
+
+        .contact-box {
+            background:rgba(0,0,0,0.35);
+            border:1px solid rgba(255,255,255,0.15);
+            padding:15px;
+            border-radius:14px;
+            margin-top:10px;
+        }
+
+        .contact-box b { color:#19c3ff; }
+
+        .btn {
+            display:block;
+            width:100%;
+            padding:12px 0;
+            margin-top:12px;
+            text-align:center;
+            border-radius:12px;
+            background:linear-gradient(135deg,#06b6d4,#2563eb);
+            color:white;
+            font-size:16px;
+            font-weight:700;
+            text-decoration:none;
+        }
+
+        /* FORM */
+        .input-field, textarea {
+            width:100%;
+            padding:14px;
+            margin-top:12px;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.15);
+            border-radius:12px;
+            color:white;
+            font-size:15px;
+            outline:none;
+        }
+
+        textarea { height:130px; resize:none; }
+
+        .submit-btn {
+            width:100%;
+            margin-top:16px;
+            padding:14px 0;
+            background:linear-gradient(135deg,#06b6d4,#2563eb);
+            border:none;
+            border-radius:12px;
+            color:white;
+            font-size:17px;
+            font-weight:700;
+            cursor:pointer;
+        }
+
+        .footer-note {
+            width:100%;
+            position:fixed;
+            left:0;
+            bottom:0;
+            background:rgba(255,255,255,0.06);
+            border-top:1px solid rgba(255,255,255,0.2);
+            color:#ccc;
+            text-align:center;
+            padding:12px 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div style="display:flex;gap:12px;align-items:center;">
+        <img src="nexocash-logo-without-background.png" style="width:32px;height:32px;">
+        <div>
+            <div>NexoCash</div>
+            <small style="opacity:.7;">🟢 Online</small>
+        </div>
+    </div>
+
+    <div class="title">Contact Support</div>
+
+    <a href="um.html" class="home-btn">Home</a>
+</header>
+
+<div class="container">
+
+    <!-- Intro -->
+    <div class="card">
+        <h2>We’re Here to Assist You</h2>
+        <p>
+            Contact our Customer Support team anytime. We respond quickly to issues
+            related to account verification, withdrawal problems, VIP upgrade, login
+            errors, referrals, and technical issues.
+        </p>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="card">
+        <h2>📱 WhatsApp Support</h2>
+        <p>Fast and instant response through WhatsApp chat.</p>
+
+        <div class="contact-box">
+            <p><b>WhatsApp:</b> +234 90 2584 8252</p>
+        </div>
+
+        <a class="btn" href="https://wa.me/2349025848252">Chat on WhatsApp</a>
+    </div>
+
+    <!-- Email -->
+    <div class="card">
+        <h2>📧 Email Support</h2>
+        <p>Send us an email for detailed help, reviews, or disputes.</p>
+
+        <div class="contact-box">
+            <p><b>Email:</b> support@nexocash.com</p>
+        </div>
+
+        <a class="btn" href="mailto:support@nexocash.com">Send Email</a>
+    </div>
+
+    <!-- TWITTER -->
+    <div class="card">
+        <h2>🐦 Twitter Support</h2>
+        <p>Follow us for updates or send a message through Twitter.</p>
+
+        <div class="contact-box">
+            <p><b>Twitter:</b>NexoCash</p>
+        </div>
+
+        <a class="btn" href="https://twitter.com/Nexocash">Visit Twitter Page</a>
+    </div>
+
+    <!-- USER ISSUE BOX -->
+  <!-- USER ISSUE BOX -->
+<div class="card">
+    <h2>📝 Describe Your Issue</h2>
+    <p>Fill the form below and tell us what problem you are facing.</p>
+
+    <input id="fullName" type="text" class="input-field" placeholder="Your Full Name">
+    <input id="email" type="text" class="input-field" placeholder="Your Email Address">
+    <input id="phone" type="text" class="input-field" placeholder="Your Phone Number">
+    <textarea id="message" placeholder="Describe your issue here..."></textarea>
+
+    <div id="formMsg" style="margin-top:10px;font-size:15px;font-weight:600;"></div>
+
+    <button class="submit-btn" onclick="submitIssue()">Submit Issue</button>
+</div>
+
+
+</div>
+<script>
+function submitIssue() {
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const formMsg = document.getElementById("formMsg");
+
+    // Clear message first
+    formMsg.innerHTML = "";
+
+    // Validation
+    if (!fullName || !email || !phone || !message) {
+        formMsg.style.color = "#ef4444"; // red
+        formMsg.innerHTML = "❌ Please fill in all fields before submitting.";
+        return;
+    }
+
+    // Email format check
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        formMsg.style.color = "#ef4444";
+        formMsg.innerHTML = "❌ Enter a valid email address.";
+        return;
+    }
+
+    // Phone check (must be digits)
+    if (!/^\d+$/.test(phone)) {
+        formMsg.style.color = "#ef4444";
+        formMsg.innerHTML = "❌ Phone number must contain only numbers.";
+        return;
+    }
+
+    // SUCCESS
+    formMsg.style.color = "#22c55e"; // green
+    formMsg.innerHTML = "✅ Issue Submitted Successfully!";
+
+    // Optional: clear input fields
+    document.getElementById("fullName").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("message").value = "";
+
+    // Later you can connect this to Firebase if you want
+}
+</script>
+
+
+<footer class="footer-note">
+    © 2025 NexoCash — Customer Support
+</footer>
+
+</body>
+</html>
+

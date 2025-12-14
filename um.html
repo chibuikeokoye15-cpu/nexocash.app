@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NexoCash — Home (Pro)</title>
+
+<!-- Google font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-1: #03041a;
+    --bg-2: #071033;
+    --card: rgba(255,255,255,0.04);
+    --muted: #9aa4b2;
+    --accent1: linear-gradient(135deg,#7b61ff 0%,#b86bff 100%);
+    --accent2: linear-gradient(90deg,#ffb86b,#ff7a6e);
+    --glass: rgba(255,255,255,0.03);
+    --radius: 14px;
+    --text: #e6eef8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:linear-gradient(180deg,var(--bg-1) 0%, var(--bg-2) 100%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding-bottom:100px; /* footer space */
+  }
+
+  /* topbar */
+  .topbar{
+    position:sticky; top:0; z-index:30;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px; gap:12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .top-left{display:flex;gap:12px;align-items:center}
+  .carrier{font-weight:700;letter-spacing:0.6px}
+  .connection{color:var(--muted);font-size:13px}
+
+  /* neon coin */
+  .neon-coin {
+    width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;
+    background: radial-gradient(circle at 30% 20%, #fff2b7 0%, #ffd54a 8%, #ffb84a 25%, #ff8b3d 50%, transparent 70%);
+    box-shadow: 0 0 18px rgba(255,174,64,0.18), 0 4px 18px rgba(0,0,0,0.6), inset 0 -6px 18px rgba(255, 140, 0, 0.12);
+    position:relative; overflow:visible;
+  }
+  .neon-coin::after{
+    content:""; position:absolute; inset: -6px; border-radius:50%; box-shadow: 0 0 20px rgba(184,107,255,0.08), 0 0 40px rgba(255,122,110,0.06);
+    filter: blur(6px);
+  }
+  .neon-coin svg{filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45));}
+
+  .top-right{display:flex;gap:10px;align-items:center}
+  .balance{display:flex;align-items:center;gap:8px;background:var(--glass);padding:8px 12px;border-radius:12px}
+  .coins-amount{font-weight:700}
+
+  .redeem-btn{background:var(--accent2);border:none;padding:8px 12px;border-radius:10px;color:#082; font-weight:700; cursor:pointer}
+
+  .container{max-width:1080px;margin:18px auto;padding:0 18px;display:grid;grid-template-columns:1fr;gap:18px}
+
+  /* banner slider */
+  .banner{
+    height:120px;border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03); overflow:hidden; position:relative;
+  }
+  .carousel{ display:flex; gap:12px; transition:transform .5s ease; will-change:transform; }
+  .slide{ min-width:100%; display:flex;gap:14px; align-items:center; justify-content:space-between }
+  .slide .left{max-width:68%}
+  .banner h2{margin:0;font-size:18px}
+  .banner p{margin:8px 0; color:var(--muted)}
+
+  /* balance card */
+  .balance-card{
+    display:flex;gap:18px;padding:18px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);align-items:center;justify-content:space-between;
+  }
+  .big-amount{font-size:28px;margin:6px 0;font-weight:700;display:flex;align-items:center;gap:8px}
+  .small{font-size:13px;color:var(--muted)}
+  .balance-actions{display:flex;gap:10px}
+
+  .btn{background:var(--accent1);border:none;color:white;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+  .btn.primary{background:linear-gradient(135deg,#7b61ff,#b86bff)}
+
+  /* dashboard grid */
+  .dashboard-grid{display:grid;grid-template-columns: repeat(3, 1fr); gap:14px}
+  .card{padding:14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+  .card h3{margin:0 0 8px 0;font-size:14px}
+
+  .action-grid{display:flex;flex-wrap:wrap;gap:10px}
+  .action{display:inline-flex;align-items:center;gap:8px;padding:10px;border-radius:10px;background:linear-gradient(135deg,#6b8bff 0%,#75ddff 100%);border:none;color:#fff;cursor:pointer;min-width:110px;justify-content:center}
+
+  .chest-row{display:flex;gap:12px;flex-wrap:wrap}
+  .chest{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));width:100%;max-width:320px;border:1px solid rgba(255,255,255,0.03)}
+  .chest-ico{width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:26px}
+
+  .task-list{list-style:none;padding:0;margin:8px 0 0 0;display:flex;flex-direction:column;gap:10px}
+  .task{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.02)}
+
+  /* VIP ribbon */
+  .vip-ribbon{position:absolute;left:18px;top:92px;background:linear-gradient(90deg,#ffb86b,#ff7a6e);padding:8px 14px;border-radius:999px;color:#081;font-weight:800;box-shadow:0 6px 18px rgba(255,120,80,0.08);}
+
+  /* modal */
+  .modal {
+    position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(2,6,11,0.6);display:none;align-items:center;justify-content:center;z-index:60;
+  }
+  .modal .card{width:92%;max-width:520px;padding:20px}
+  .close-x{position:absolute;right:18px;top:18px;border:none;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+
+  /* footer nav */
+  .footer-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;padding:10px 20px;background:linear-gradient(180deg, rgba(4,9,17,0.9), rgba(2,6,11,0.95));backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,0.03);z-index:40}
+  .nav-btn{display:flex;flex-direction:column;align-items:center;gap:6px;border:none;background:transparent;color:var(--muted);font-size:12px}
+  .nav-btn.active{color:white}
+
+  .footer-note{max-width:1080px;margin:8px auto 32px;padding:0 18px;text-align:center;color:var(--muted);font-size:12px}
+
+  /* small responsive */
+  @media (max-width:900px){ .dashboard-grid{grid-template-columns:repeat(2,1fr)} .banner{height:110px} .vip-ribbon{top:80px} }
+  @media (max-width:600px){ .dashboard-grid{grid-template-columns:1fr} .balance-card{flex-direction:column;align-items:flex-start} .banner{height:140px} }
+</style>
+</head>
+<body>
+
+ 
+<!-- Google font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-1: #03041a;
+    --bg-2: #071033;
+    --card: rgba(255,255,255,0.04);
+    --muted: #9aa4b2;
+    --accent1: linear-gradient(135deg,#7b61ff 0%,#b86bff 100%);
+    --accent2: linear-gradient(90deg,#ffb86b,#ff7a6e);
+    --glass: rgba(255,255,255,0.03);
+    --radius: 14px;
+    --text: #e6eef8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:linear-gradient(180deg,var(--bg-1) 0%, var(--bg-2) 100%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding-bottom:100px; /* footer space */
+  }
+
+  /* topbar */
+  .topbar{
+    position:sticky; top:0; z-index:30;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px; gap:12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .top-left{display:flex;gap:12px;align-items:center}
+  .carrier{font-weight:700;letter-spacing:0.6px}
+  .connection{color:var(--muted);font-size:13px}
+
+  /* neon coin */
+  .neon-coin {
+    width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;
+    background: radial-gradient(circle at 30% 20%, #fff2b7 0%, #ffd54a 8%, #ffb84a 25%, #ff8b3d 50%, transparent 70%);
+    box-shadow: 0 0 18px rgba(255,174,64,0.18), 0 4px 18px rgba(0,0,0,0.6), inset 0 -6px 18px rgba(255, 140, 0, 0.12);
+    position:relative; overflow:visible;
+  }
+  .neon-coin::after{
+    content:""; position:absolute; inset: -6px; border-radius:50%; box-shadow: 0 0 20px rgba(184,107,255,0.08), 0 0 40px rgba(255,122,110,0.06);
+    filter: blur(6px);
+  }
+  .neon-coin svg{filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45));}
+
+  .top-right{display:flex;gap:10px;align-items:center}
+  .balance{display:flex;align-items:center;gap:8px;background:var(--glass);padding:8px 12px;border-radius:12px}
+  .coins-amount{font-weight:700}
+
+  .redeem-btn{background:var(--accent2);border:none;padding:8px 12px;border-radius:10px;color:#082; font-weight:700; cursor:pointer}
+
+  /* Hamburger menu */
+  .hamburger {
+    font-size: 26px;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: 0.2s;
+    color: white;
+  }
+  .hamburger:hover { background: rgba(255,255,255,0.12); }
+
+  /* Slide-out menu */
+  .side-menu {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    width: 260px;
+    height: 100%;
+    background: linear-gradient(180deg, #03041a, #071033);
+    box-shadow: 6px 0 18px rgba(0,0,0,0.3);
+    transition: left 0.35s ease;
+    z-index: 9999;
+    padding: 20px;
+  }
+  .side-menu.open { left:0; }
+  .side-menu h2 { margin-top:0;color:white;font-size:22px; }
+  .side-menu a {
+    display:block;
+    padding:12px 0;
+    color:#d4d9e3;
+    font-size:17px;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    text-decoration:none;
+    transition:0.25s;
+  }
+  .side-menu a:hover { padding-left:6px;color:white; }
+
+  .menu-overlay {
+    position: fixed;
+    left:0; top:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.45);
+    display:none;
+    z-index:9998;
+  }
+  .menu-overlay.show { display:block; }
+
+  .container{max-width:1080px;margin:18px auto;padding:0 18px;display:grid;grid-template-columns:1fr;gap:18px}
+
+  /* banner slider */
+  .banner{
+    height:120px;border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03); overflow:hidden; position:relative;
+  }
+  /* balance card */
+  .balance-card{
+    display:flex;gap:18px;padding:18px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);align-items:center;justify-content:space-between;
+  }
+  .big-amount{font-size:28px;margin:6px 0;font-weight:700;display:flex;align-items:center;gap:8px}
+  .small{font-size:13px;color:var(--muted)}
+  .balance-actions{display:flex;gap:10px}
+
+  .btn{background:var(--accent1);border:none;color:white;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+  .btn.primary{background:linear-gradient(135deg,#7b61ff,#b86bff)}
+
+  /* dashboard grid */
+  .dashboard-grid{display:grid;grid-template-columns: repeat(3, 1fr); gap:14px}
+  .card{padding:14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+  .card h3{margin:0 0 8px 0;font-size:14px}
+
+  /* footer nav */
+  .footer-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;padding:10px 20px;background:linear-gradient(180deg, rgba(4,9,17,0.9), rgba(2,6,11,0.95));backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,0.03);z-index:40}
+  .nav-btn{display:flex;flex-direction:column;align-items:center;gap:6px;border:none;background:transparent;color:var(--muted);font-size:12px}
+  .nav-btn.active{color:white}
+
+  .footer-note{max-width:1080px;margin:8px auto 32px;padding:0 18px;text-align:center;color:var(--muted);font-size:12px}
+
+  /* small responsive */
+  @media (max-width:900px){ .dashboard-grid{grid-template-columns:repeat(2,1fr)} .banner{height:110px} }
+  @media (max-width:600px){ .dashboard-grid{grid-template-columns:1fr} .balance-card{flex-direction:column;align-items:flex-start} .banner{height:140px} }
+</style>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="top-left">
+      <div><img style="width:30px;height:30px;" src="nexocash-logo-without-background.png" alt=""></div>
+      <div style="display:flex;flex-direction:column">
+        <div class="carrier">NexoCash</div>
+        <div class="connection">🟢 Online</div>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <div class="balance" title="Coin balance">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#FFD54A" stroke-width="1.2" fill="#FFE27A"/><text x="12" y="15" font-size="10" text-anchor="middle" fill="#2d2d2d">C</text></svg>
+        <span id="coins-amount" class="coins-amount">0</span>
+      </div>
+      <a href="vip.html"><button class="redeem-btn" id="redeemBtn">REDEEM</button></a>
+
+      <!-- HAMBURGER ICON -->
+      <div class="hamburger" id="hamburgerBtn">☰</div>
+    </div>
+  </header>
+  <!-- SIDE MENU -->
+  <div class="side-menu" id="sideMenu">
+    <h2>Menu</h2>
+    <a href="contact-us.html">📞 Contact Us</a>
+    <a href="about-us.html">ℹ️ About Us</a>
+    <a href="customer-care.html">🛠 Customer Care</a>
+  </div>
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+<script>
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const sideMenu = document.getElementById("sideMenu");
+const menuOverlay = document.getElementById("menuOverlay");
+
+hamburgerBtn.addEventListener("click", () => {
+  sideMenu.classList.add("open");
+  menuOverlay.classList.add("show");
+});
+
+menuOverlay.addEventListener("click", () => {
+  sideMenu.classList.remove("open");
+  menuOverlay.classList.remove("show");
+});
+</script>
+  
+
+  <!-- VIP ribbon (dynamically shown if non-VIP or VIP) -->
+  <div id="vipRibbon" class="vip-ribbon" style="display:none">VIP ACTIVE • 30 days left</div>
+
+  <main class="container">
+    <!-- Banner / carousel -->
+    <section style="margin-top: 40px;height: 150px;" class="banner">
+      <div style="margin-top: -60px;" class="carousel" id="carousel" style="transform:translateX(0%)">
+        <div class="slide">
+          <div class="left">
+            <h2>Welcome back — Earn every day</h2>
+            <p class="small">Complete tasks, refer friends and cash out when you reach the limit.</p>
+            <div style="margin-top:10px">
+              <button class="btn primary" id="ctaTasks">Go to Tasks</button>
+              <button class="btn ghost" id="ctaVIP" style="margin-left:8px">Upgrade VIP</button>
+            </div>
+          </div>
+          <div style="text-align:right;min-width:180px">
+            <div style="font-size:12px;color:var(--muted)">Featured</div>
+            <div style="margin-top:6px;font-weight:700;font-size:18px">Free spin daily • Premium chests</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="left">
+            <h2>Spin to Win (₦1,000)</h2>
+            <p class="small">Paid spin with real rewards. You must pay and upload proof to play.</p>
+            <div style="margin-top:10px"><button class="btn primary" onclick="location.href='vip.html'">Pay for a Spin</button></div>
+          </div>
+          <div style="text-align:right;min-width:180px">
+            <div style="font-size:12px;color:var(--muted)">Hot</div>
+            <div style="margin-top:6px;font-weight:700;font-size:18px">Win big prizes</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="left">
+            <h2>Invite friends • Earn coins</h2>
+            <p class="small">Refer & hit milestones to claim big rewards.</p>
+            <div style="margin-top:10px"><button class="btn primary" onclick="location.href='profile.html'">My Referral</button></div>
+          </div>
+          <div style="text-align:right;min-width:180px">
+            <div style="font-size:12px;color:var(--muted)">Referral</div>
+            <div style="margin-top:6px;font-weight:700;font-size:18px">Up to +2500 coins</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- slider controls -->
+      <div style="position:absolute;left:12px;margin-top:100px;display:flex;gap:8px">
+        <button class="btn small ghost" id="prevSlide">Prev</button>
+        <button class="btn small" id="nextSlide">Next</button>
+      </div>
+      <div style="position:absolute;right:12px;bottom:5px;color:var(--muted);font-weight:600">Tap to view more 🔥</div>
+    </section>
+
+    <!-- Balance / actions -->
+    <section class="balance-card">
+      <div class="balance-left">
+        <h2>Your Balance</h2>
+        <p class="big-amount"><span id="coinBalance" data-val="0">0</span> <span class="small">coins</span></p>
+        <div class="balance-actions">
+          <button class="btn primary" id="openChest">Open Chest</button>
+          <button class="btn ghost" id="earnMore">Earn Coins</button>
+        </div>
+      </div>
+
+      <div class="balance-right" style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+        <div class="mini-stat"><span class="label small">Estimated</span><div id="usdVal" style="font-weight:700"> ₦0.00</div></div>
+        <div style="width:220px;height:48px;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))"></div>
+      </div>
+    </section>
+
+    <!-- Home Page Christmas Rewards Slider -->
+<div class="home-slider-container">
+    <div class="home-slider" id="homeVipSlider">
+        <!-- Slide 1 -->
+        <div class="home-slide">
+            <img src="img1.jpg" alt="Reward 1">
+            <div class="home-slide-text">
+                🎁 **Exclusive Candy Bonus!** <br>
+                Only VIPs can claim sweet holiday rewards and multiply their coins instantly!
+                <button class="home-claim-btn">Claim Reward</button>
+            </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="home-slide">
+            <img src="img2.jpg" alt="Reward 2">
+            <div class="home-slide-text">
+                🎄 **Golden Gift Pack!** <br>
+                Upgrade to VIP and unwrap premium coins this festive season!
+                <button class="home-claim-btn">Claim Reward</button>
+            </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="home-slide">
+            <img src="img3.jpg" alt="Reward 3">
+            <div class="home-slide-text">
+                ✨ **Snowflake Surprise!** <br>
+                Only VIP members can access this magical Christmas reward!
+                <button class="home-claim-btn">Claim Reward</button>
+            </div>
+        </div>
+        <!-- Slide 4 -->
+        <div class="home-slide">
+            <img src="img4.jpg" alt="Reward 4">
+            <div class="home-slide-text">
+                🎅 **Santa’s Treasure!** <br>
+                Upgrade to VIP to open Santa's vault and claim festive riches.
+                <button class="home-claim-btn">Claim Reward</button>
+            </div>
+        </div>
+        <!-- Slide 5 -->
+        <div class="home-slide">
+            <img src="img2.jpg" alt="Reward 5">
+            <div class="home-slide-text">
+                🎁 **Holiday Bonus Chest!** <br>
+                VIPs get instant access to exclusive coins & rewards. Don’t miss out!
+                <button class="home-claim-btn">Claim Reward</button>
+            </div>
+        </div>
+    </div>
+    <!-- Navigation -->
+    <button class="home-slide-btn prev" onclick="changeHomeSlide(-1)">&#10094;</button>
+    <button class="home-slide-btn next" onclick="changeHomeSlide(1)">&#10095;</button>
+</div>
+
+<style>
+.home-slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.home-slider {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+.home-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.home-slide img {
+    width: 100%;
+    height: 400px; /* bigger for homepage */
+    object-fit: cover;
+    border-radius: 15px 15px 0 0;
+    display: block;
+}
+
+.home-slide-text {
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    padding: 18px;
+    text-align: center;
+    font-size: 17px;
+    border-radius: 0 0 15px 15px;
+}
+
+.home-claim-btn {
+    margin-top: 10px;
+    background: linear-gradient(135deg,#ff7a18,#ff4e50);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.2s;
+}
+
+.home-claim-btn:hover {
+    transform: scale(1.05);
+}
+
+.home-slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 10px;
+    z-index: 10;
+}
+
+.home-slide-btn.prev { left: 12px; }
+.home-slide-btn.next { right: 12px; }
+
+.home-slide-btn:hover {
+    background: rgba(255,123,0,0.9);
+}
+</style>
+
+<script>
+let currentHomeSlide = 0;
+const homeSlides = document.querySelectorAll('#homeVipSlider .home-slide');
+
+function showHomeSlide(index) {
+    if(index >= homeSlides.length) currentHomeSlide = 0;
+    else if(index < 0) currentHomeSlide = homeSlides.length - 1;
+    else currentHomeSlide = index;
+
+    const slider = document.getElementById('homeVipSlider');
+    slider.style.transform = `translateX(-${currentHomeSlide * 100}%)`;
+}
+
+function changeHomeSlide(n) {
+    showHomeSlide(currentHomeSlide + n);
+}
+
+// Auto-slide every 6 seconds
+setInterval(()=>{ changeHomeSlide(1); }, 6000);
+
+// Claim button click
+document.querySelectorAll('.home-claim-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        alert("🎄 Upgrade to VIP first to claim this exclusive Christmas reward!");
+        window.scrollTo(0, document.getElementById('payment-box')?.offsetTop || 0);
+    });
+});
+</script>
+
+
+    <!-- dashboard -->
+    <section class="dashboard-grid">
+      <div class="card earnings">
+        <h3>Earnings (7d)</h3>
+        <div class="earnings-amount" id="weeklyEarn"> ₦0.00</div>
+        <div style="height:10px;margin-top:8px" class="small muted">Tap to view analytics</div>
+      </div>
+
+      <div class="card actions">
+        <h3>Quick Actions</h3>
+        <div class="action-grid">
+          <button class="action" onclick="location.href='spin.html'">Spin</button>
+          <button class="action" onclick="location.href='tasks.html'">Raffle</button>
+          <button class="action" onclick="location.href='tasks.html'">Tasks</button>
+          <button class="action" onclick="location.href='profile.html'">Profile</button>
+        </div>
+      </div>
+
+      <div class="card chests">
+        <h3>Treasure Chests</h3>
+        <div class="chest-row">
+          <div class="chest"><div class="chest-ico">🎁</div><div class="chest-info"><strong>Free</strong><small>Watch ad</small></div><a href="tasks.html"><button class="btn mini">OPEN</button></a></div>
+          <div class="chest special"><div class="chest-ico">🧧</div><div class="chest-info"><strong>Upgrade to</strong><small>VIP</small></div><a href="vip.html"><button class="btn mini outline">BUY</button></a></div>
+          <div class="chest premium"><div class="chest-ico">⭐</div><div class="chest-info"><strong>Premium</strong><small>1 available</small></div><a href="vip.html"><button class="btn mini">OPEN</button></a></div>
+        </div>
+      </div>
+
+      <div class="card tasks" style="grid-column:1 / -1">
+        <h3>Daily Tasks</h3>
+        <ul class="task-list">
+          <li class="task"><div class="task-left"><div class="task-title">Follow NexoCash</div><div class="task-sub">Earn 150 coins</div></div><div class="task-right"><button class="btn small" onclick="location.href='tasks.html'">Follow</button></div></li>
+          <li class="task"><div class="task-left"><div class="task-title">Like our post</div><div class="task-sub">Earn 50 coins</div></div><div class="task-right"><button class="btn small outline" onclick="location.href='tasks.html'">Go</button></div></li>
+          <li class="task"><div class="task-left"><div class="task-title">Watch video (1 min)</div><div class="task-sub">Earn 500 coins</div></div><div class="task-right"><button class="btn small" onclick="location.href='tasks.html'">Watch</button></div></li>
+        </ul>
+      </div>
+
+    </section>
+
+    <aside class="hints"><div class="hint">Tip: Complete tasks daily to increase your coins.</div><div class="hint">Spin daily for bonus rewards.</div></aside>
+
+  </main>
+
+  <nav class="footer-nav">
+    <button class="nav-btn active" onclick="location.href='um.html'">Home</button>
+    <button class="nav-btn" onclick="location.href='tasks.html'">Tasks</button>
+    <button class="nav-btn" onclick="location.href='withdraw.html'">Rewards</button>
+    <button class="nav-btn" onclick="location.href='profile.html'">Me</button>
+  </nav>
+
+  <footer class="footer-note"><small>© 2025 NexoCash — Reward System</small></footer>
+
+  <!-- Modal (Tap to view more) -->
+  <div class="modal" id="statsModal">
+    <div class="card">
+      <button class="close-x" id="closeModal">✕</button>
+      <h3>Quick Overview</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+        <div style="flex:1;min-width:140px;background:rgba(255,255,255,0.03);padding:12px;border-radius:10px">
+          <div class="small">Coins</div><div id="mCoins" style="font-weight:800;font-size:20px">0</div>
+        </div>
+        <div style="flex:1;min-width:140px;background:rgba(255,255,255,0.03);padding:12px;border-radius:10px">
+          <div class="small">Tasks Completed</div><div id="mTasks" style="font-weight:800;font-size:20px">0</div>
+        </div>
+        <div style="flex:1;min-width:140px;background:rgba(255,255,255,0.03);padding:12px;border-radius:10px">
+          <div class="small">Referrals</div><div id="mRefs" style="font-weight:800;font-size:20px">0</div>
+        </div>
+      </div>
+      <div style="margin-top:12px" id="vipBox"></div>
+    </div>
+  </div>
+
+<script type="module">
+/* ============================
+   UM.html - Pro (Option B)
+   - Uses existing firebase-init.js (auth, db)
+   - Animated coin load, VIP ribbon, banner carousel, modal
+   ============================ */
+
+import { auth, db } from './firebase-init.js';
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+/* DOM */
+const coinsTop = document.getElementById('coins-amount');
+const coinBalance = document.getElementById('coinBalance');
+const usdVal = document.getElementById('usdVal');
+const mCoins = document.getElementById('mCoins');
+const mTasks = document.getElementById('mTasks');
+const mRefs = document.getElementById('mRefs');
+const vipRibbon = document.getElementById('vipRibbon');
+const vipBox = document.getElementById('vipBox');
+const statsModal = document.getElementById('statsModal');
+const closeModal = document.getElementById('closeModal');
+const carousel = document.getElementById('carousel');
+const prevSlide = document.getElementById('prevSlide');
+const nextSlide = document.getElementById('nextSlide');
+const ctaVIP = document.getElementById('ctaVIP');
+const ctaTasks = document.getElementById('ctaTasks');
+
+/* simple carousel */
+let slideIndex = 0;
+function showSlide(i){
+  const slides = carousel.querySelectorAll('.slide').length;
+  if(i < 0) i = slides- 1;
+  if(i >= slides) i = 0;
+  slideIndex = i;
+  carousel.style.transform = `translateX(-${i * 100}%)`;
+}
+nextSlide.addEventListener('click', ()=> showSlide(slideIndex+1));
+prevSlide.addEventListener('click', ()=> showSlide(slideIndex-1));
+setInterval(()=> showSlide(slideIndex+1), 6000);
+
+/* modal open */
+document.querySelector('.banner').addEventListener('click', ()=> {
+  statsModal.style.display = 'flex';
+});
+closeModal.addEventListener('click', ()=> statsModal.style.display='none');
+
+/* CTA */
+ctaVIP.addEventListener('click', ()=> location.href='vip.html');
+ctaTasks.addEventListener('click', ()=> location.href='tasks.html');
+
+/* animate number helper */
+function animateNumber(el, start, end, duration=800){
+  const startTime = performance.now();
+  function step(now){
+    const t = Math.min(1, (now - startTime)/duration);
+    const value = Math.floor(start + (end - start) * t);
+    el.innerText = value.toLocaleString();
+    if(t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* VIP helper: compute days left */
+function daysLeft(timestamp){
+  if(!timestamp) return 0;
+  const then = (timestamp.seconds ? timestamp.seconds*1000 : timestamp);
+  const diff = Math.max(0, then - Date.now());
+  return Math.ceil(diff / (24*60*60*1000));
+}
+
+/* Listen for auth */
+onAuthStateChanged(auth, async (user) => {
+  if(!user){
+    coinsTop.innerText = '0';
+    coinBalance.innerText = '0';
+    usdVal.innerText = '₦0.00';
+    mCoins.innerText = '0';
+    mTasks.innerText = '0';
+    mRefs.innerText = '0';
+    vipRibbon.style.display = 'none';
+    vipBox.innerHTML = `<div style="padding:12px;background:rgba(255,255,255,0.02);border-radius:10px">Not signed in — <a href="login.html">Sign in</a></div>`;
+    return;
+  }
+
+  try{
+    const ud = await getDoc(doc(db,'users',user.uid));
+    const data = ud.exists() ? ud.data() : {};
+    const coins = data.coins || 0;
+    const tasksCompleted = data.tasksCompleted || 0;
+    const referralsCount = data.referralsCount || 0;
+
+    // animate coins
+    animateNumber(coinsTop, 0, coins, 700);
+    animateNumber(coinBalance, 0, coins, 700);
+    usdVal.innerText = `₦${(coins/100).toFixed(2)}`;
+
+    mCoins.innerText = coins.toLocaleString();
+    mTasks.innerText = tasksCompleted.toLocaleString();
+    mRefs.innerText = referralsCount.toLocaleString();
+
+    // VIP logic
+    const vip = data.vip || null; // expected structure: { plan:'Gold', expiresAt: Timestamp }
+    if(vip && vip.expiresAt){
+      const left = daysLeft(vip.expiresAt);
+      if(left > 0){
+        vipRibbon.style.display = 'block';
+        vipRibbon.innerText = `${vip.plan.toUpperCase()} • ${left} days left`;
+        vipBox.innerHTML = `<div style="padding:12px;background:linear-gradient(90deg,#7b61ff,#b86bff);border-radius:10px;color:#fff"><strong>${vip.plan} VIP</strong> — ${left} day(s) remaining</div>`;
+      } else {
+        vipRibbon.style.display = 'none';
+        vipBox.innerHTML = `<div style="padding:12px;background:rgba(255,255,255,0.02);border-radius:10px">Your VIP expired — <a href="vip.html">Renew</a></div>`;
+      }
+    } else {
+      vipRibbon.style.display = 'block';
+      vipRibbon.innerText = 'Upgrade to VIP';
+      vipBox.innerHTML = `<div style="padding:12px;background:rgba(255,255,255,0.02);border-radius:10px">Not a VIP — <a href="vip.html">Upgrade</a></div>`;
+    }
+
+  }catch(err){
+    console.error('user load err',err);
+  }
+});
+
+/* small touch: animate neon coin on load */
+document.addEventListener('DOMContentLoaded', ()=>{
+  const coin = document.getElementById('coinLogo');
+  coin.animate([{ transform:'scale(0.92)' }, { transform:'scale(1)' }], { duration:700, easing:'cubic-bezier(.2,.8,.2,1)' });
+});
+
+/* click handlers for chest buttons (demo) */
+document.getElementById('openChest').addEventListener('click', ()=> location.href='tasks.html');
+document.getElementById('earnMore').addEventListener('click', ()=> location.href='tasks.html');
+
+</script>
+</body>
+</html>
+
+
+

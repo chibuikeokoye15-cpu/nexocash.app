@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="0FfjuWR6C5XIFOwX1CTAG7gT7lnMCGN3l4NIih4glBk" />
+<title>NexoCash — Welcome</title>
+
+<style>
+  * {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    background: radial-gradient(circle at center, #02101f, #000814);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    text-align: center;
+    animation: fadeIn 1.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 0 40px #00f7ff);
+    animation: glow 10s infinite ease-in-out;
+  }
+
+  @keyframes glow {
+    0% { filter: drop-shadow(0 0 20px #00f7ff); }
+    50% { filter: drop-shadow(0 0 60px #00f7ff); }
+    100% { filter: drop-shadow(0 0 20px #00f7ff); }
+  }
+
+  h1 {
+    font-size: 32px;
+    color: white;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #00eaff;
+  }
+
+  p {
+    margin-top: 12px;
+    color: #c8e7f8;
+    font-size: 16px;
+    opacity: 0.9;
+  }
+
+  .footer {
+    position: absolute;
+    bottom: 15px;
+    color: #4dd9ff;
+    font-size: 12px;
+    opacity: 0.5;
+    width: 100%;
+    text-align: center;
+  }
+</style>
+
+<script>
+// Auto-redirect after 3 seconds
+setTimeout(() => {
+  window.location.href = "signup.html";  // your signup page
+}, 3000);
+</script>
+
+</head>
+
+<body>
+  <div class="container">
+    <img src="nexocash-logo-without-background.png" class="logo" alt="NexoCash Logo">
+
+    <h1>WELCOME TO NEXOCASH</h1>
+    <p>The Future of Smart Rewards & Earnings</p>
+  </div>
+
+  <div class="footer">© 2025 NexoCash — Reward System</div>
+</body>
+</html>

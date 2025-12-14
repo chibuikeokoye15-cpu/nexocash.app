@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tasks — NexoCash</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#03041a;
+      --card: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      --muted:#9aa4b2;
+      --accent1: linear-gradient(135deg,#7b61ff 0%,#b86bff 100%);
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.06);
+      --radius:14px;
+      --text:#e6eef8;
+    }t
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#031026 0%, #071028 100%);color:var(--text);-webkit-font-smoothing:antialiased}
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;z-index:20}
+    .carrier{font-weight:700}
+    .btn{background:var(--accent1);border:none;padding:8px 12px;border-radius:10px;color:white;cursor:pointer;font-weight:600;text-decoration:none}
+    .container{max-width:1080px;margin:18px auto;padding:0 18px;display:grid;grid-template-columns:1fr;gap:18px}
+    .hero{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .hero-left h1{margin:0;font-size:20px}
+    .card{padding:14px;border-radius:16px;background:var(--card);border:1px solid rgba(255,255,255,0.03)}
+    .card.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .card h3{margin:0 0 8px 0;font-size:16px}
+    .small{font-size:13px;color:var(--muted)}
+    .task-list{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+    .task{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.02)}
+    .task .meta{max-width:62%}
+    .task strong{display:block}
+    .task .muted{font-size:13px;color:var(--muted);margin-top:6px}
+    .task .actions{display:flex;gap:8px;align-items:center}
+    .btn.small{padding:8px 10px;font-size:13px;border-radius:8px}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .status {font-weight:700;font-size:13px}
+    .status.ok{color:#7ee787}
+    .status.warn{color:#ffd166}
+    .status.bad{color:#ff7a7a}
+    .milestones{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .mile{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .mile .info{display:flex;flex-direction:column}
+    .pill {padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.06);font-weight:700}
+    .copy {cursor:pointer;padding:8px 10px;border-radius:8px;border:1px dashed rgba(255,255,255,0.06);background:transparent}
+    footer.small{max-width:1080px;margin:12px auto 60px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:900px){ .card.row{flex-direction:column;align-items:flex-start} .task .meta{max-width:100%} .hero{flex-direction:column;align-items:flex-start} .milestones{flex-direction:column} }
+    .footer-note {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.footer-note small {
+    opacity: 0.9;
+    letter-spacing: 0.3px;
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display: flex;gap: 12px; align-items: center;" class="top-left">
+      <div><img style="width:30px;height:30px;" src="nexocash-logo-without-background.png" alt=""></div>
+      <div style="display:flex;flex-direction:column">
+        <div class="carrier">NexoCash</div>
+        <div style="color:var(--muted);font-size:13px" class="connection">🟢 Online</div>
+      </div>
+    </div>
+    <div>
+      <a class="btn" href="um.html">Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card hero">
+      <div class="hero-left">
+        <h1>Tasks & Daily Tags</h1>
+        <div class="small">Complete daily likes/view tasks, refer friends and claim milestones.</div>
+      </div>
+      <div>
+        <div class="small">Balance: <span id="balanceMini">0</span> coins</div>
+      </div>
+    </section>
+
+    <!-- One-time follow tasks -->
+    <section class="card">
+      <h3>One-time Follow Tasks</h3>
+      <div class="small">Open each profile and follow — then claim the reward.</div>
+      <div id="oneTimeList" class="task-list" style="margin-top:10px"></div>
+    </section>
+
+    <!-- Daily likes -->
+    <section class="card">
+      <h3>Daily Likes / Views (updateable from Admin)</h3>
+      <div class="small">Open each post and like/view. You can claim once per 24 hours.</div>
+      <div id="dailyList" class="task-list" style="margin-top:10px"></div>
+    </section>
+
+    <!-- Weekly -->
+    <section class="card">
+      <h3>Weekly Special</h3>
+      <div id="weeklyBox" style="margin-top:10px"></div>
+    </section>
+
+    <!-- Referral milestones -->
+    <section class="card">
+      <h3>Referral Milestones</h3>
+      <div class="small">Invite friends with your referral link. Rewards unlock at milestones below:</div>
+
+      <div class="milestones" id="milestonesList">
+        <!-- generated -->
+      </div>
+    </section>
+
+  </main>
+
+  
+  <footer class="footer-note"><small>© 2025 NexoCash — Task</small></footer>
+<script type="module">
+/* ---------- Firebase imports ---------- */
+import { auth, db } from './firebase-init.js';
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+  doc, getDoc, setDoc, updateDoc, serverTimestamp,
+  runTransaction, collection
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+/* ---------- Configurable task templates ---------- */
+let oneTimeTasks = [
+  { key:'follow_twitter', title:'Follow on X (Twitter)', reward:150, url:'https://twitter.com/Nexocash' },
+  { key:'follow_instagram', title:'Follow on Instagram', reward:150, url:'https://instagram.com/Nexocash' },
+  { key:'follow_youtube', title:'Subscribe on YouTube', reward:150, url:'https://youtube.com/@Nexocash' }
+];
+
+let dailyLikeTasks = [
+  { key:'t1', title:'Like X post #1', reward:100, cooldown:24*60*60*1000, url:'https://x.com/Nexocash/status/1939795932440052029?s=20' },
+  { key:'t2', title:'Like X post #2', reward:100, cooldown:24*60*60*1000, url:'https://x.com/Nexocash/status/1958851454082433516?s=20' },
+  { key:'i1', title:'Like IG post #1', reward:100, cooldown:24*60*60*1000, url:'https://instagram.com/Nexocash' },
+  { key:'i2', title:'Like IG post #2', reward:100, cooldown:24*60*60*1000, url:'https://instagram.com/Nexocash' },
+  { key:'y1', title:'Like YouTube video #1', reward:100, cooldown:24*60*60*1000, url:'https://youtube.com/@NicopolisGlobalMinistry' },
+  { key:'y2', title:'Like YouTube video #2', reward:100, cooldown:24*60*60*1000, url:'https://youtube.com/@NicopolisGlobalMinistry' }
+];
+
+let weeklyTask = { key:'weekly_like', title:'Weekly Special Like', reward:500, cooldown:7*24*60*60*1000, url:'https://twitter.com/Nexocash' };
+
+/* Referral milestone config */
+const milestones = [
+  { key: 'r5', label:'5 Referrals', count:5, reward:200 },
+  { key: 'r10', label:'10 Referrals', count:10, reward:500 },
+  { key: 'r15', label:'15 Referrals', count:15, reward:800 },
+  { key: 'r20', label:'20 Referrals', count:20, reward:1200 },
+  { key: 'r25', label:'25 Referrals', count:25, reward:1600 },
+  { key: 'r30', label:'30 Referrals', count:30, reward:2500 }
+];
+
+/* ---------- UI nodes ---------- */
+const oneTimeList = document.getElementById('oneTimeList');
+const dailyList = document.getElementById('dailyList');
+const weeklyBox = document.getElementById('weeklyBox');
+const milestonesList = document.getElementById('milestonesList');
+const balanceMini = document.getElementById('balanceMini');
+
+/* ---------- Helpers ---------- */
+function markOpened(taskKey){
+  sessionStorage.setItem('opened_' + taskKey, Date.now());
+}
+function hasOpened(taskKey){
+  return !!sessionStorage.getItem('opened_' + taskKey);
+}
+function friendly(n){ return n?.toString?.() ?? '0'; }
+
+/* ---------- claimTaskWithCooldown: transaction-safe ---------- */
+async function claimTaskWithCooldown(uid, claimKey, cooldownMs, rewardCoins){
+  if(!uid) throw new Error('Not signed in');
+  const claimRef = doc(db, 'users', uid, 'claims', claimKey);
+  const userRef = doc(db, 'users', uid);
+
+  return runTransaction(db, async (tx) => {
+    const claimSnap = await tx.get(claimRef);
+    const now = Date.now();
+
+    if(claimSnap.exists()){
+      const data = claimSnap.data();
+      const last = data.last || 0;
+      if(cooldownMs > 0 && (now - last) < cooldownMs){
+        throw new Error('Task cooldown — try later');
+      }
+      tx.update(claimRef, { last: now, updatedAt: serverTimestamp() });
+    } else {
+      tx.set(claimRef, { last: now, createdAt: serverTimestamp() });
+    }
+
+    const userSnap = await tx.get(userRef);
+    if(!userSnap.exists()) throw new Error('User record missing');
+    const u = userSnap.data();
+    const current = u.coins || 0;
+    tx.update(userRef, { coins: current + rewardCoins });
+
+    const newTxRef = doc(collection(db, 'users', uid, 'transactions'));
+    tx.set(newTxRef, { type:'task', key: claimKey, amount: rewardCoins, createdAt: serverTimestamp() });
+
+    return true;
+  });
+}
+
+/* ---------- claimReferralMilestone: transaction-safe ---------- */
+async function claimReferralMilestone(uid, milestone){
+  if(!uid) throw new Error('Not signed in');
+  const userRef = doc(db, 'users', uid);
+  return runTransaction(db, async (tx) => {
+    const uSnap = await tx.get(userRef);
+    if(!uSnap.exists()) throw new Error('User not found');
+    const u = uSnap.data();
+    const referrals = u.referralsCount || 0;
+    const rewards = u.referralRewards || {};
+
+    if(referrals < milestone.count) throw new Error(`You need ${milestone.count} verified referrals to claim this.`);
+    if(rewards && rewards[milestone.key]) throw new Error('Milestone already claimed');
+
+    const newRewards = Object.assign({}, rewards, { [milestone.key]: true });
+    const newCoins = (u.coins || 0) + milestone.reward;
+    tx.update(userRef, { referralRewards: newRewards, coins: newCoins });
+
+    const newTxRef = doc(collection(db, 'users', uid, 'transactions'));
+    tx.set(newTxRef, { type:'referral-milestone', milestone: milestone.key, amount: milestone.reward, createdAt: serverTimestamp() });
+
+    return true;
+  });
+}
+
+/* ---------- Build UI using static URLs ---------- */
+async function renderForUser(user){
+
+  // --- One-time tasks
+  oneTimeList.innerHTML = '';
+  for(const t of oneTimeTasks){
+    const card = document.createElement('div'); card.className='task';
+    card.innerHTML = `<div class="meta"><strong>${t.title}</strong><div class="muted">Reward: ${t.reward} coins</div></div>
+      <div class="actions">
+        <a class="btn small" target="_blank" rel="noopener" id="${t.key}-open" href="${t.url}">Open</a>
+        <button id="${t.key}-claim" class="btn small ghost">Claim</button>
+      </div>`;
+    oneTimeList.appendChild(card);
+
+    document.getElementById(`${t.key}-open`).addEventListener('click', ()=>markOpened(t.key));
+
+    const claimBtn = document.getElementById(`${t.key}-claim`);
+    if(!user){ claimBtn.innerText='Sign in'; claimBtn.onclick=()=>location.href='login.html'; continue; }
+
+    const claimSnap = await getDoc(doc(db,'users',user.uid,'claims',t.key));
+    if(claimSnap.exists()){ claimBtn.innerText='Claimed'; claimBtn.disabled=true; continue; }
+
+    claimBtn.addEventListener('click', async () => {
+      if(!hasOpened(t.key)){ alert('Open the link first and perform the action before claiming.'); return; }
+      claimBtn.disabled=true; claimBtn.innerText='Claiming...';
+      try{
+        await claimTaskWithCooldown(user.uid, t.key, 0, t.reward);
+        alert(`+${t.reward} coins — nice!`);
+        claimBtn.innerText='Claimed'; claimBtn.disabled=true;
+        updateBalanceUI(user.uid);
+      }catch(e){ alert(e.message||e); claimBtn.disabled=false; claimBtn.innerText='Claim'; }
+    });
+  }
+
+  // --- Daily tasks
+  dailyList.innerHTML = '';
+  for(const t of dailyLikeTasks){
+    const card = document.createElement('div'); card.className='task';
+    card.innerHTML = `<div class="meta"><strong>${t.title}</strong><div class="muted">Reward: ${t.reward} coins • Daily</div></div>
+      <div class="actions">
+        <a class="btn small" target="_blank" rel="noopener" id="${t.key}-open" href="${t.url}">Open</a>
+        <button id="${t.key}-claim" class="btn small ghost">Claim</button>
+      </div>`;
+    dailyList.appendChild(card);
+
+    document.getElementById(`${t.key}-open`).addEventListener('click', ()=>markOpened(t.key));
+
+    const claimBtn = document.getElementById(`${t.key}-claim`);
+    if(!user){ claimBtn.innerText='Sign in'; claimBtn.onclick=()=>location.href='login.html'; continue; }
+
+    const claimSnap = await getDoc(doc(db,'users',user.uid,'claims',t.key));
+    if(claimSnap.exists()){
+      const data = claimSnap.data();
+      const last = data.last || 0;
+      const now = Date.now();
+      if((now - last) < t.cooldown){
+        claimBtn.innerText = 'Completed Today'; claimBtn.disabled = true; continue;
+      }
+    }
+
+    claimBtn.addEventListener('click', async ()=>{
+      if(!hasOpened(t.key)){ alert('Open the post first and like it before claiming.'); return; }
+      claimBtn.disabled=true; claimBtn.innerText='Claiming...';
+      try{
+        await claimTaskWithCooldown(user.uid, t.key, t.cooldown, t.reward);
+        alert(`+${t.reward} coins — daily claim successful`);
+        claimBtn.innerText='Completed Today'; claimBtn.disabled=true;
+        updateBalanceUI(user.uid);
+      }catch(e){ alert(e.message||e); claimBtn.disabled=false; claimBtn.innerText='Claim'; }
+    });
+  }
+
+  // --- Weekly special
+  weeklyBox.innerHTML = '';
+  (function renderWeekly(){
+    const t = weeklyTask;
+    const wrap = document.createElement('div'); wrap.className='task';
+    wrap.innerHTML = `<div class="meta"><strong>${t.title}</strong><div class="muted">Reward: ${t.reward} coins • Weekly</div></div>
+      <div class="actions">
+        <a class="btn small" target="_blank" rel="noopener" id="${t.key}-open" href="${t.url}">Open</a>
+        <button id="${t.key}-claim" class="btn small ghost">Claim</button>
+      </div>`;
+    weeklyBox.appendChild(wrap);
+    document.getElementById(`${t.key}-open`).addEventListener('click', ()=>markOpened(t.key));
+    const claimBtn = document.getElementById(`${t.key}-claim`);
+    if(!user){ claimBtn.innerText='Sign in'; claimBtn.onclick=()=>location.href='login.html'; return; }
+    getDoc(doc(db,'users',user.uid,'claims',t.key)).then(snap=>{
+      if(snap.exists()){
+        const data = snap.data(); const last=data.last||0;
+        if((Date.now() - last) < t.cooldown){ claimBtn.innerText='Completed'; claimBtn.disabled=true; return; }
+      }
+    });
+    claimBtn.addEventListener('click', async ()=>{
+      if(!hasOpened(t.key)){ alert('Open the weekly post before claiming.'); return; }
+      try{
+        await claimTaskWithCooldown(user.uid,t.key,t.cooldown,t.reward);
+        alert('Weekly claim successful');
+        claimBtn.innerText='Completed'; claimBtn.disabled=true;
+        updateBalanceUI(user.uid);
+      }catch(e){ alert(e.message||e); }
+    });
+  })();
+
+  // --- Referral milestones UI
+  milestonesList.innerHTML = '';
+  for(const m of milestones){
+    const row = document.createElement('div'); row.className='mile';
+    row.innerHTML = `<div class="info"><div style="font-weight:700">${m.label}</div><div class="small">Requires ${m.count} verified referrals • Reward ${m.reward} coins</div></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="pill" id="${m.key}-status">Locked</div>
+        <button class="btn small ghost" id="${m.key}-claimBtn">Claim</button>
+      </div>`;
+    milestonesList.appendChild(row);
+
+    const statusEl = document.getElementById(`${m.key}-status`);
+    const claimBtn = document.getElementById(`${m.key}-claimBtn`);
+    if(!user){ statusEl.innerText='Sign in'; claimBtn.innerText='Sign in'; claimBtn.onclick=()=>location.href='login.html'; continue; }
+
+    const uDoc = await getDoc(doc(db,'users',user.uid));
+    const udata = uDoc.exists()?uDoc.data():{};
+    const referrals = udata.referralsCount || 0;
+    const rewards = udata.referralRewards || {};
+
+    if(rewards && rewards[m.key]){
+      statusEl.innerText = 'Claimed';
+      statusEl.className='pill';
+      claimBtn.innerText='Claimed'; claimBtn.disabled=true;
+    } else if(referrals >= m.count){
+      statusEl.innerText = 'Available';
+      statusEl.className='pill';
+      claimBtn.addEventListener('click', async ()=>{
+        claimBtn.disabled=true; claimBtn.innerText='Processing...';
+        try{
+          await claimReferralMilestone(user.uid, m);
+          alert(`+${m.reward} coins — milestone claimed`);
+          claimBtn.innerText='Claimed'; claimBtn.disabled=true;
+          statusEl.innerText='Claimed';
+          updateBalanceUI(user.uid);
+        }catch(e){ alert(e.message||e); claimBtn.disabled=false; claimBtn.innerText='Claim'; }
+      });
+    } else {
+      statusEl.innerText = `Locked (${referrals}/${m.count})`;
+      claimBtn.innerText='Locked'; claimBtn.disabled=true;
+    }
+  }
+
+}
+
+/* ---------- Update balance badge ---------- */
+async function updateBalanceUI(uid){
+  if(!uid) return;
+  const s = await getDoc(doc(db,'users',uid));
+  const d = s.exists()?s.data():{};
+  balanceMini.innerText = (d.coins || 0) + ' coins';
+}
+
+/* ---------- Main render / auth listener ---------- */
+onAuthStateChanged(auth, async (user) => {
+  if(user){
+    await updateBalanceUI(user.uid);
+    renderForUser(user);
+  } else {
+    balanceMini.innerText = '0 coins';
+    renderForUser(null);
+  }
+});
+
+/* ---------- Expose functions to window for debugging if needed ---------- */
+window._nexo_tasks = { claimTaskWithCooldown, claimReferralMilestone };
+
+</script>
+
+</body>
+</html>

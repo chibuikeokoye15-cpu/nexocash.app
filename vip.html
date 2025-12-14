@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NexoCash VIP Upgrade</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(180deg,#050C28,#061542,#0A1F60);
+        color: white;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+    }
+
+    .header {
+        text-align: center;
+        padding: 25px;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .vip-card {
+        background: rgba(255,255,255,0.08);
+        margin: 15px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(255,255,255,0.1);
+    }
+
+    .vip-title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .vip-price {
+        font-size: 26px;
+        font-weight: bold;
+        color: gold;
+        margin: 10px 0;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background:linear-gradient(135deg,#7b61ff,#b86bff);
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 8px;
+        margin-top: 12px;
+        cursor: pointer;
+    }
+
+    #payment-box {
+        display: none;
+        background: rgba(0,0,0,0.5);
+        padding: 20px;
+        margin: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+    }
+
+    #proof-preview {
+        width: 100%;
+        margin-top: 10px;
+        border-radius: 10px;
+        display: none;
+    }
+    .footer-note {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.footer-note small {
+    opacity: 0.9;
+    letter-spacing: 0.3px;
+}
+</style>
+</head>
+<body>
+
+<header style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;z-index:20" class="topbar">
+       <div style="display: flex;gap: 12px; align-items: center;" class="top-left">
+      <div><img style="width:30px;height:30px;" src="nexocash-logo-without-background.png" alt=""></div>
+      <div style="display:flex;flex-direction:column">
+        <div class="carrier">NexoCash</div>
+        <div style="color:var(--muted);font-size:13px" class="connection">🟢 Online</div>
+      </div>
+    </div>
+    <div class="title">VIP Upgrade</div>
+    <a style="background:var(--accent1);border:none;padding:8px 12px;border-radius:10px;color:white;cursor:pointer;font-weight:600;text-decoration:none;background:linear-gradient(135deg,#7b61ff 0%,#b86bff 100%);" href="um.html" class="home-btn">Home</a>
+</header>
+<!-- VIP Christmas Rewards Section -->
+<div class="vip-card" style="overflow:hidden; margin-top:15px; padding:0;">
+    <div class="vip-title" style="text-align:center; margin-bottom:10px;">🎄 Christmas VIP Rewards</div>
+    
+    <div class="slider-container">
+        <div class="slider" id="vipSlider">
+            <!-- Slide 1 -->
+            <div class="slide">
+                <img src="img1.jpg" alt="Reward 1">
+                <div class="slide-text">
+                    🎁 Exclusive Candy Bonus! <br>
+                    Only VIPs can claim sweet holiday rewards and multiply their coins instantly!
+                    <button class="claim-btn">Claim Reward</button>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide">
+                <img src="img2.jpg" alt="Reward 2">
+                <div class="slide-text">
+                    🎄 Golden Gift Pack! <br>
+                    Upgrade to VIP and unwrap premium coins this festive season!
+                    <button class="claim-btn">Claim Reward</button>
+                </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="slide">
+                <img src="img3.jpg" alt="Reward 3">
+                <div class="slide-text">
+                    ✨ Snowflake Surprise! <br>
+                    Only VIP members can access this magical Christmas reward!
+                    <button class="claim-btn">Claim Reward</button>
+                </div>
+            </div>
+            <!-- Slide 4 -->
+            <div class="slide">
+                <img src="img4.jpg" alt="Reward 4">
+                <div class="slide-text">
+                    🎅 Santa’s Treasure! <br>
+                    Upgrade to VIP to open Santa's vault and claim festive riches.
+                    <button class="claim-btn">Claim Reward</button>
+                </div>
+            </div>
+            <!-- Slide 5 -->
+            <div class="slide">
+                <img src="img2.jpg" alt="Reward 5">
+                <div class="slide-text">
+                    🎁 Holiday Bonus Chest! <br>
+                    VIPs get instant access to exclusive coins & rewards. Don’t miss out!
+                    <button class="claim-btn">Claim Reward</button>
+                </div>
+            </div>
+        </div>
+        <!-- Slider navigation -->
+        <button class="slide-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="slide-btn next" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+</div>
+
+<style>
+.slider-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 250px; /* fixed uniform height */
+    object-fit: cover;
+    display: block;
+    border-radius: 12px 12px 0 0;
+}
+
+.slide-text {
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    padding: 12px;
+    font-size: 15px;
+    text-align: center;
+    border-radius: 0 0 12px 12px;
+}
+
+.claim-btn {
+    margin-top: 8px;
+    background: linear-gradient(135deg,#7b61ff,#b86bff);
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.claim-btn:hover {
+    opacity: 0.9;
+}
+
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.4);
+    border: none;
+    color: white;
+    font-size: 24px;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 8px;
+    z-index: 10;
+}
+
+.prev { left: 8px; }
+.next { right: 8px; }
+
+.slide-btn:hover {
+    background: rgba(123,97,255,0.8);
+}
+</style>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('#vipSlider .slide');
+
+function showSlide(index) {
+    if(index >= slides.length) currentSlide = 0;
+    else if(index < 0) currentSlide = slides.length - 1;
+    else currentSlide = index;
+
+    const slider = document.getElementById('vipSlider');
+    slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+}
+
+function changeSlide(n) {
+    showSlide(currentSlide + n);
+}
+
+// Auto-slide every 5 seconds
+setInterval(()=>{ changeSlide(1); }, 5000);
+
+// Claim button click
+document.querySelectorAll('.claim-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        alert("🎄 Upgrade to VIP first to claim this exclusive Christmas reward!");
+        window.scrollTo(0, document.getElementById('payment-box').offsetTop);
+    });
+});
+</script>
+
+
+<!-- VIP Options -->
+<div class="vip-card">
+    <div class="vip-title">🥉 VIP Bronze</div>
+    <div>Earn 2× Faster • Better Tasks • Bonus Rewards</div>
+    <div class="vip-price">₦5,000</div>
+    <button onclick="selectVIP('Bronze',5000)">Upgrade to Bronze</button>
+</div>
+
+<div class="vip-card">
+    <div class="vip-title">🥈 VIP Silver</div>
+    <div>Earn 3× Faster • Priority Withdrawals</div>
+    <div class="vip-price">₦10,000</div>
+    <button onclick="selectVIP('Silver',10000)">Upgrade to Silver</button>
+</div>
+
+<div class="vip-card">
+    <div class="vip-title">🥇 VIP Gold</div>
+    <div>Earn 4× Faster • Instant Withdrawals</div>
+    <div class="vip-price">₦15,000</div>
+    <button onclick="selectVIP('Gold',15000)">Upgrade to Gold</button>
+</div>
+
+<!-- Payment Box -->
+<div id="payment-box">
+    <h2>Make Payment</h2>
+    <p>Transfer the exact amount to:</p>
+
+    <p style="font-size:18px;">
+        <b>Account Name:</b> CHUKWUEMEKA <br>
+        <b>Account Number:</b> 9025848252 <br>
+        <b>Bank:</b> SmartCash PSB <br>
+    </p>
+
+    <p id="payment-amount" style="font-size:20px;font-weight:bold;"></p>
+
+    <h3>Upload Payment Screenshot:</h3>
+    <input type="file" id="proof" accept="image/*" onchange="previewProof()">
+    <img id="proof-preview">
+
+    <button onclick="submitPayment()">Submit Payment Proof</button>
+</div>
+ <footer class="footer-note"><small>© 2025 NexoCash — VIP Upgrade</small></footer>
+
+<script>
+let selectedVIP = "";
+let selectedAmount = 0;
+
+function selectVIP(type, amount) {
+    selectedVIP = type;
+    selectedAmount = amount;
+
+    document.getElementById("payment-amount").innerHTML =
+        "Amount to Pay: ₦" + amount.toLocaleString();
+
+    document.getElementById("payment-box").style.display = "block";
+    window.scrollTo(0, document.body.scrollHeight);
+}
+
+function previewProof() {
+    const file = document.getElementById("proof").files[0];
+    const preview = document.getElementById("proof-preview");
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+}
+
+function submitPayment() {
+    const proof = document.getElementById("proof").files[0];
+
+    if (!proof) {
+        alert("Upload your payment screenshot.");
+        return;
+    }
+
+    alert("Your payment has been submitted for approval.\nVIP: " 
+          + selectedVIP + "\nAmount: ₦" + selectedAmount);
+          
+    // THIS IS WHERE FIREBASE WILL BE ADDED AFTER YOU SEND admin HTML
+}
+</script>
+
+</body>
+</html>

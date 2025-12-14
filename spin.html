@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexocash Spin</title>
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+    }
+</style>
+<body style="background-color: #03041a;">
+    <header style="padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; background: #071033; backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.04);">
+    <!-- Left: Logo + Status -->
+    <div style="display: flex; gap: 12px; align-items: center;">
+        <img style="width:30px; height:30px;" src="nexocash-logo-without-background.png" alt="NexoCash Logo">
+        <div style="display: flex; flex-direction: column;">
+            <div class="carrier" style="font-weight:700;letter-spacing:0.6px;color: white;">NexoCash</div>
+            <div style="color: #9aa4b2; font-size:13px;" class="connection">🟢 Online</div>
+        </div>
+    </div>
+
+    <!-- Center: Title -->
+    <div class="title" style="font-size: 20px; font-weight: 700; letter-spacing: -0.5px;color: white;">🎄 Spin Wheel</div>
+
+    <!-- Right: Home Button -->
+    <a href="um.html" class="home-btn" style="padding: 10px 20px;  background: linear-gradient(135deg,#7e22ce,#9333ea,#c026d3);; border-radius: 10px; text-decoration:none; color:white; font-weight: 600; font-size: 14px; transition:.25s;">Home</a>
+</header>
+<main style="display: flex; flex-direction: column; align-items: center; padding: 40px 20px;">
+
+    <!-- Wheel container -->
+    <div id="wheel-container" style="position: relative; width: 360px; height: 360px; display: flex; justify-content: center; align-items: center; margin-bottom: 20px;">
+        <!-- Spin Wheel Image (you will replace with your image) -->
+        <img id="wheel-img" src="spin-img.png" alt="Spin Wheel" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px; box-shadow: 0 0 40px rgba(255,215,0,0.5);">
+
+        <!-- Blinking lights below wheel -->
+        <div id="lights" style="position: absolute; bottom: -30px; display: flex; gap: 12px;">
+            <div class="light" style="width:14px; height:14px; background:gold; border-radius:50%; box-shadow:0 0 12px gold; animation:blink 1.2s infinite alternate;"></div>
+            <div class="light" style="width:14px; height:14px; background:gold; border-radius:50%; box-shadow:0 0 12px gold; animation:blink 1.2s infinite alternate; animation-delay:0.2s;"></div>
+            <div class="light" style="width:14px; height:14px; background:gold; border-radius:50%; box-shadow:0 0 12px gold; animation:blink 1.2s infinite alternate; animation-delay:0.4s;"></div>
+            <div class="light" style="width:14px; height:14px; background:gold; border-radius:50%; box-shadow:0 0 12px gold; animation:blink 1.2s infinite alternate; animation-delay:0.6s;"></div>
+            <div class="light" style="width:14px; height:14px; background:gold; border-radius:50%; box-shadow:0 0 12px gold; animation:blink 1.2s infinite alternate; animation-delay:0.8s;"></div>
+            <div class="light" style="width:14px; height:14px; background:gold; border-radius:50%; box-shadow:0 0 12px gold; animation:blink 1.2s infinite alternate; animation-delay:1s;"></div>
+        </div>
+    </div>
+
+    <!-- Spin Button -->
+    <button id="spin-btn" style="margin-top: 20px; padding: 16px 32px; font-size: 20px; font-weight: bold; color: white; background: linear-gradient(135deg,#ff4e50,#ff7a18); border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 0 20px rgba(255,123,0,0.7); transition: transform 0.2s, box-shadow 0.2s;">SPIN 🎁</button>
+
+</main>
+
+<!-- Footer -->
+<footer style="width: 100%; text-align: center; padding: 14px 0; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); color: #ccc; font-size: 14px; position: fixed; bottom: 0;">
+    © 2025 NexoCash — VIP Exclusive Spin
+</footer>
+
+<!-- Animations -->
+<style>
+@keyframes blink {
+    0% { opacity: 0.3; transform: scale(0.8);}
+    50% { opacity: 1; transform: scale(1.2);}
+    100% { opacity: 0.3; transform: scale(0.8);}
+}
+</style>
+
+<!-- Spin Button Script -->
+<script>
+document.getElementById('spin-btn').addEventListener('click', () => {
+    alert("🎁 Upgrade to VIP first to claim your Christmas reward!");
+    window.location.href = 'vip.html'; // redirect to VIP page
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+

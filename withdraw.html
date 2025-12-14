@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>NexoCash — Withdraw</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <!-- Ultra-modern font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background:  #03041a;
+            padding-bottom: 50px;
+            color: #fff;
+        }
+
+        header {
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #071033;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .home-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg,#2563eb,#06b6d4);
+            border-radius: 10px;
+            text-decoration:none;
+            color:white;
+            font-weight: 600;
+            font-size: 14px;
+            transition:.25s;
+        }
+        .home-btn:hover { opacity:.8; }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(25px);
+            border-radius: 22px;
+            padding: 25px;
+            margin-top: 25px;
+            box-shadow: 0 13px 40px rgba(0,0,0,0.4);
+        }
+
+        .small {
+            font-size: 14px;
+            opacity: .85;
+        }
+
+        .highlight {
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        h3 {
+            font-size: 20px;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 16px;
+            margin-top: 8px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.15);
+            font-size: 16px;
+            color: white;
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg,#7e22ce,#9333ea,#c026d3);
+            font-size: 17px;
+            font-weight: 700;
+            color:white;
+            cursor:pointer;
+            transition: .2s;
+            box-shadow: 0 8px 25px rgba(192, 38, 211, 0.4);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(192, 38, 211, 0.6);
+        }
+
+        #msg {
+            font-size: 15px;
+            margin-top: 12px;
+            text-align:center;
+            font-weight: 600;
+        }
+
+        .eligible { color: #22c55e; }
+        .not-eligible { color: #ef4444; }
+            .footer-note {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.footer-note small {
+    opacity: 0.9;
+    letter-spacing: 0.3px;
+}
+
+    </style>
+</head>
+<body>
+
+<header>
+       <div style="display: flex;gap: 12px; align-items: center;" class="top-left">
+      <div><img style="width:30px;height:30px;" src="nexocash-logo-without-background.png" alt=""></div>
+      <div style="display:flex;flex-direction:column">
+        <div class="carrier">NexoCash</div>
+        <div style="color:var(--muted);font-size:13px" class="connection">🟢 Online</div>
+      </div>
+    </div>
+    <div class="title">💳 Withdraw</div>
+    <a href="um.html" class="home-btn">Home</a>
+</header>
+
+<div class="container">
+
+    <!-- Balance Card -->
+    <div class="card">
+        <div class="small">Minimum withdrawal: <span class="highlight">( ₦200,000 )</span> + <span class="highlight">23 referrals</span></div>
+
+        <div style="margin-top:18px">
+            <div class="small">Your Balance: <span id="balanceTxt" class="highlight">0 coins</span></div>
+            <div class="small">Your Referrals: <span id="refTxt" class="highlight">0</span></div>
+        </div>
+
+        <div id="msg"></div>
+    </div>
+
+    <!-- Request Card -->
+    <div class="card">
+        <h3>Request Withdrawal</h3>
+
+        <label class="small">Withdrawal Method</label>
+        <select id="method">
+            <option style="color: black;" value="opay">OPay</option>
+            <option style="color: black;" value="palmpay">PalmPay</option>
+            <option style="color: black;" value="paypal">PayPal</option>
+            <option style="color: black;" value="wallet">Internal Wallet</option>
+        </select>
+
+        <label class="small" style="margin-top:14px;">Enter Details</label>
+        <input id="details" placeholder="Phone number / PayPal email">
+
+        <button id="reqBtn" class="btn">Submit Withdrawal</button>
+    </div>
+
+</div>
+
+  <footer class="footer-note"><small>© 2025 NexoCash — Withdraw</small></footer>
+
+<script type="module">
+import { auth, db } from './firebase-init.js';
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { requestWithdrawal } from './helpers.js';
+
+const balTxt = document.getElementById('balanceTxt');
+const refTxt = document.getElementById('refTxt');
+const msg = document.getElementById('msg');
+
+const methodSelect = document.getElementById('method');
+const detailsInput = document.getElementById('details');
+
+// 🔥 Change placeholder automatically
+methodSelect.addEventListener('change', () => {
+    const method = methodSelect.value;
+
+    if (method === "opay") {
+        detailsInput.placeholder = "Enter OPay number";
+    } 
+    else if (method === "palmpay") {
+        detailsInput.placeholder = "Enter PalmPay number";
+    } 
+    else if (method === "paypal") {
+        detailsInput.placeholder = "Enter PayPal email";
+    } 
+    else if (method === "wallet") {
+        detailsInput.placeholder = "Enter internal wallet ID";
+    }
+});
+
+let currentUid = null;
+
+onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+        msg.innerHTML = '<span class="not-eligible">Login to continue</span>';
+        return;
+    }
+
+    currentUid = user.uid;
+    const ud = await getDoc(doc(db, 'users', user.uid));
+    const data = ud.exists() ? ud.data() : {};
+
+    balTxt.innerText = (data.coins || 0) + ' coins';
+    refTxt.innerText = (data.referralsCount || 0);
+
+    if ((data.coins || 0) < 20000)
+        msg.innerHTML = '<span class="not-eligible">❌ Need at least 20,000 coins to withdraw</span>';
+    else if ((data.referralsCount || 0) < 23)
+        msg.innerHTML = '<span class="not-eligible">❌ Need 23 referrals to unlock withdrawals</span>';
+    else
+        msg.innerHTML = '<span class="eligible">✅ You are eligible to withdraw</span>';
+});
+
+document.getElementById('reqBtn').addEventListener('click', async () => {
+    const method = methodSelect.value;
+    const details = detailsInput.value.trim();
+
+    if (!details) return alert('Enter payout details');
+
+    try {
+        await requestWithdrawal(currentUid, method, details);
+        alert('Withdrawal Requested! You will be paid after approval.');
+        window.location.href = 'profile.html';
+    } catch (e) {
+        alert(e.message || 'Error');
+    }
+});
+</script>
+
+
+
+
+</body>
+</html>
+
+

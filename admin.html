@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NexoCash Admin Panel</title>
+
+<script type="module">
+import { db } from "./firebase-init.js";
+import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+/* ------------------ SECRET KEY PROTECTION ------------------ */
+const url = new URL(window.location.href);
+const key = url.searchParams.get("key");
+
+if (key !== "Emmanuelnexocash") {
+    document.body.innerHTML = `
+        <h2 style="color:red;text-align:center;margin-top:40px;">
+            ACCESS DENIED<br>Invalid Key
+        </h2>`;
+    throw new Error("Invalid key");
+}
+
+/* ------------------ FIRESTORE REF ------------------ */
+const socialRef = doc(db, "admin", "social");
+
+/* ------------------ LOAD EXISTING LINKS ------------------ */
+async function loadLinks() {
+    const snap = await getDoc(socialRef);
+    if (!snap.exists()) return;
+    const d = snap.data();
+
+    // One-time
+    document.getElementById("twitterOnce").value = d.twitterOnce || "";
+    document.getElementById("instagramOnce").value = d.instagramOnce || "";
+    document.getElementById("youtubeOnce").value = d.youtubeOnce || "";
+
+    // Daily
+    document.getElementById("twitterDaily1").value = d.twitterDaily1 || "";
+    document.getElementById("twitterDaily2").value = d.twitterDaily2 || "";
+
+    document.getElementById("instagramDaily1").value = d.instagramDaily1 || "";
+    document.getElementById("instagramDaily2").value = d.instagramDaily2 || "";
+
+    document.getElementById("youtubeDaily1").value = d.youtubeDaily1 || "";
+    document.getElementById("youtubeDaily2").value = d.youtubeDaily2 || "";
+}
+
+/* ------------------ SAVE LINKS ------------------ */
+async function saveLinks() {
+    const data = {
+        // One-time
+        twitterOnce: document.getElementById("twitterOnce").value.trim(),
+        instagramOnce: document.getElementById("instagramOnce").value.trim(),
+        youtubeOnce: document.getElementById("youtubeOnce").value.trim(),
+
+        // Daily
+        twitterDaily1: document.getElementById("twitterDaily1").value.trim(),
+        twitterDaily2: document.getElementById("twitterDaily2").value.trim(),
+
+        instagramDaily1: document.getElementById("instagramDaily1").value.trim(),
+        instagramDaily2: document.getElementById("instagramDaily2").value.trim(),
+
+        youtubeDaily1: document.getElementById("youtubeDaily1").value.trim(),
+        youtubeDaily2: document.getElementById("youtubeDaily2").value.trim(),
+    };
+
+    await setDoc(socialRef, data, { merge: true });
+    alert("All 9 links saved successfully!");
+}
+
+/* ------------------ TEST BUTTON ------------------ */
+function testLink(id) {
+    const url = document.getElementById(id).value.trim();
+    if (!url) return alert("No link entered!");
+    window.open(url, "_blank");
+}
+
+/* ------------------ INIT ------------------ */
+window.onload = loadLinks;
+window.saveLinks = saveLinks;
+window.testLink = testLink;
+
+</script>
+
+<style>
+body { background:#0a0f24; color:white; font-family:Arial; padding:20px; }
+.box { max-width:600px; margin:auto; padding:20px; background:#11182f; border-radius:10px; border:1px solid #223; }
+input { width:100%; padding:10px; margin-top:6px; border-radius:6px; border:none; }
+button { padding:10px 15px; border:none; border-radius:6px; margin-top:10px; cursor:pointer; font-weight:bold; }
+.saveBtn { background:#4CAF50; color:white; width:100%; }
+.testBtn { background:#008CFF; color:white; }
+h2 { text-align:center; }
+.sectionTitle { margin-top:25px; font-size:18px; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>NexoCash Admin Panel</h2>
+    <p style="color:#ccc;text-align:center">Secure Key Verified</p>
+
+    <div class="sectionTitle">ONE-TIME TASKS (3)</div>
+
+    <label>Twitter One-Time</label>
+    <input id="twitterOnce" type="text">
+    <button class="testBtn" onclick="testLink('twitterOnce')">TEST</button>
+
+    <label>Instagram One-Time</label>
+    <input id="instagramOnce" type="text">
+    <button class="testBtn" onclick="testLink('instagramOnce')">TEST</button>
+
+    <label>YouTube One-Time</label>
+    <input id="youtubeOnce" type="text">
+    <button class="testBtn" onclick="testLink('youtubeOnce')">TEST</button>
+
+
+    <div class="sectionTitle">DAILY TASKS (6)</div>
+
+    <label>Twitter Daily #1</label>
+    <input id="twitterDaily1" type="text">
+    <button class="testBtn" onclick="testLink('twitterDaily1')">TEST</button>
+
+    <label
+
+
+
